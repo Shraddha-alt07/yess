@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy 2 Months!!!!</title>
+  <style>
+    :root{
+      --bg: #fff7fb;
+      --card: #ffffff;
+      --accent: #ff6fa3;
+      --accent-2: #ffd6e8;
+      --muted: #8b8792;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 30px rgba(16,24,40,0.08);
+      --radius: 18px;
+      --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:var(--font-sans);background:linear-gradient(180deg,#fff5f9 0%, #fff7fb 60%);color:#333}
+    .app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+
+    /* floating hearts background */
+    .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+    .heart{position:absolute;width:22px;height:22px;background:var(--accent);transform:rotate(-45deg);border-radius:4px 4px 0 0;box-shadow:0 4px 12px rgba(255,111,163,0.18);opacity:0.9}
+    .heart:before,.heart:after{content:"";position:absolute;background:var(--accent);width:22px;height:22px;border-radius:50%}
+    .heart:before{top:-11px;left:0}
+    .heart:after{left:11px;top:0}
+
+    /* container */
+    .card-wrap{width:980px;max-width:100%;display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start}
+    .left{backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+    .right{padding:20px}
+
+    .title{font-size:20px;font-weight:700;color:var(--accent);letter-spacing:0.4px;margin:0}
+    .main-head{font-size:28px;margin:8px 0 14px}
+    .typewriter{display:inline-block;border-right:2px solid rgba(0,0,0,0.12);padding-right:6px}
+    .subtitle{color:var(--muted);font-size:14px}
+
+    /* nav */
+    .nav{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+    .nav button{background:transparent;border:none;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:600}
+    .nav button.active{background:linear-gradient(90deg,var(--accent-2), rgba(255,255,255,0.4));box-shadow:0 6px 18px rgba(255,111,163,0.08)}
+
+    /* card area */
+    .card-area{min-height:340px;background:var(--card);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+    .card-content{display:none;height:100%}
+    .card-content.active{display:block}
+
+    .note{font-size:16px;line-height:1.6;color:#3b3b3b}
+    .highlight{color:var(--accent);font-weight:700}
+
+    /* gallery */
+    .gallery-grid{display:flex;gap:12px;flex-wrap:wrap}
+    .thumb{width:calc(33.333% - 8px);background:#f8f6f9;border-radius:12px;padding:6px;display:flex;align-items:center;justify-content:center}
+    .thumb img{max-width:100%;border-radius:8px;display:block}
+
+    .controls{display:flex;gap:12px;margin-top:16px}
+    .btn{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,111,163,0.14)}
+
+    .closing{font-size:15px;margin-top:18px}
+
+    @media (max-width:900px){
+      .card-wrap{grid-template-columns:1fr;}
+      .left{order:2}
+      .right{order:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="app">
+    <div class="card-wrap">
+      <aside class="left">
+        <div>
+          <div class="title">Happy 2 Months Cutiepie</div>
+          <h1 class="main-head"><span class="typewriter" id="typewriter"></span></h1>
+          <p class="subtitle">A little surprise made with love — for <span id="recipient"></span></p>
+        </div>
+
+        <nav class="nav" aria-label="card navigation">
+          <button class="nav-btn active" data-target="intro">Intro</button>
+          <button class="nav-btn" data-target="note">A Note</button>
+          <button class="nav-btn" data-target="gallery">Gallery</button>
+          <button class="nav-btn" data-target="closing">Forever to go</button>
+        </nav>
+
+        <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="downloadBtn">Download</button>
+          <button class="btn ghost" id="shareBtn">Share</button>
+        </div>
+      </aside>
+
+      <main class="right">
+        <section class="card-area">
+
+          <!-- Intro -->
+          <div id="intro" class="card-content active">
+            <h2 style="margin-top:0">Hey <span id="introName" style="color:var(--accent)"></span> 💕</h2>
+            <p class="note">Two months down and a lifetime to go. Ijust want to say — <strong class="highlight">Happy 2 Months Baby</strong>. Thank you for every smile, every jokes, and every quiet moment that felt like home. I m really thankfull to god for giving me you! I cannot explain how much i love you and how badly i want to be with you.❤️🫂</p>
+          </div>
+
+          <!-- Note -->
+          <div id="note" class="card-content">
+            <h3 style="margin-top:0">A Note for My Love</h3>
+            <p class="note" id="personalNote"></p>
+            <div class="closing">With all my love, <strong style="color:var(--accent)">Shraddha</strong> 💖</div>
+          </div>
+
+          <!-- Gallery (built-in images) -->
+          <div id="gallery" class="card-content">
+  <h3 style="margin-top:0">Our Moments</h3>
+  <p class="subtitle">Enjoy our little memories💖</p>
+  <div class="gallery-slideshow" style="position:relative; width:100%; max-width:800px; aspect-ratio:4/3; overflow:hidden; border-radius:12px; margin:auto;">
+    <img src="photo1.jpg" class="slide" style="width:100%; height:100%; object-fit:cover; display:block;">
+    <img src="photo2.jpg" class="slide" style="width:100%; height:100%; object-fit:cover; display:none;">
+    <img src="photo6.jpg" class="slide" style="width:100%; height:100%; object-fit:cover; display:none;">
+    <img src="photo4.jpg" class="slide" style="width:100%; height:100%; object-fit:cover; display:none;">
+    <img src="photo5.jpg" class="slide" style="width:100%; height:100%; object-fit:cover; display:none;">
+  </div>
+</div>
+
+
+<script>
+  // Simple slideshow
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+  setInterval(() => {
+    slides[current].style.display = 'none';
+    current = (current + 1) % slides.length;
+    slides[current].style.display = 'block';
+  }, 3000); // Change every 3 seconds
+</script>
+         
+
+
+          <!-- Closing -->
+          <div id="closing" class="card-content">
+            <h3 style="margin-top:0">Forever to go 💫</h3>
+            <p class="note">Two months is just the start. I can't wait for everything we'll do together — more laughs, small fights we later laugh about, midnight conversations, and so much love. Here's to us.</p>
+            <div style="margin-top:18px;font-weight:700;color:var(--accent)">Happy 2 Months, baby. 💖</div>
+          </div>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const recipientName = "My Love";
+    const monthsCount = 2;
+    const headerMessage = `Happy ${monthsCount} Months, Baby!`;
+    const sampleNote = `My dearest ${recipientName},\n\nFrom day one you've made my days brighter — every laugh, every message, every little care. These two months have been a beautiful beginning. Thank you for being you. I love you more than words can say.\n\nAlways yours,\nShraddha`;
+
+    document.getElementById('recipient').textContent = recipientName;
+    document.getElementById('introName').textContent = recipientName;
+    document.getElementById('personalNote').textContent = sampleNote;
+
+    // Typewriter
+    const typeEl = document.getElementById('typewriter');
+    let i = 0;
+    function typeWriter(){
+      if(i <= headerMessage.length){
+        typeEl.textContent = headerMessage.slice(0,i);
+        i++; setTimeout(typeWriter, 70);
+      } else {
+        typeEl.style.borderRight = '0';
+      }
+    }
+    typeWriter();
+
+    // Navigation buttons
+    const navBtns = document.querySelectorAll('.nav-btn');
+    navBtns.forEach(btn=>btn.addEventListener('click', (e)=>{
+      navBtns.forEach(b=>b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      const target = e.currentTarget.dataset.target;
+      document.querySelectorAll('.card-content').forEach(c=>c.classList.remove('active'));
+      document.getElementById(target).classList.add('active');
+    }));
+
+    // Download
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const html = `<!doctype html>\n${document.documentElement.outerHTML}`;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'anniversary-card.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Share
+    document.getElementById('shareBtn').addEventListener('click', async ()=>{
+      if(navigator.share){
+        try{ await navigator.share({title: 'For ' + recipientName, text: headerMessage, url: location.href}); }
+        catch(e){ console.log('share cancelled',e)}
+      } else { alert('Sharing not supported in this browser. You can download the file instead.') }
+    });
+
+    // Floating hearts
+    // (function makeHearts(){
+    //   const wrap = document.getElementById('hearts');
+    //   const count = 14;
+    //   for(let i=0;i<count;i++){
+    //     const el = document.createElement('div');
+    //     el.className = 'heart';
+    //     const size = 12 + Math.random()*28;
+    //     el.style.width = size+'px'; el.style.height = size+'px';
+    //     el.style.left = (Math.random()*100)+'%';
+    //     el.style.top = (Math.random()*100)+'%';
+    //     el.style.opacity = 0.6 + Math.random()*0.4;
+    //     el.style.transform = `rotate(${(Math.random()*40)-20}deg)`;
+    //     wrap.appendChild(el);
+    //     const dur = 8 + Math.random()*6;
+    //     el.animate([
+    //       {transform: `translateY(0) scale(1)`, opacity: el.style.opacity},
+    //       {transform: `translateY(-120vh) scale(1.2)`, opacity: 0}
+    //     ],{duration: dur*1000, iterations: Infinity, delay: i*350});
+    //   }
+    // })();
+ 
+
+  </script>
+
+
+</body>
+</html>
